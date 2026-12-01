@@ -1,5 +1,5 @@
 [package]
-name = "impl-database-engine"
+name = "saffron"
 version = "0.1.0"
 edition = "2024"
 
