@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use crate::format::Mode;
 
 mod commands;
+mod dump;
 mod format;
 mod shell;
 mod split;
