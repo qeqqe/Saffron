@@ -35,7 +35,7 @@ const KEYWORDS: [&str; 72] = [
     "CREATE",
     "CROSS",
     "DEFAULT",
-    "DEFFERED",
+    "DEFERRED",
     "DELETE",
     "DESC",
     "DESCRIBE",
@@ -112,7 +112,7 @@ impl Validator for SqlHelper {
 }
 
 pub fn validate(input: &str) -> ValidationResult {
-    if input.starts_with('.') || split::status(input) != Status::Incomplete {
+    if input.trim_start().starts_with('.') || split::status(input) != Status::Incomplete {
         ValidationResult::Valid(None)
     } else {
         ValidationResult::Incomplete
@@ -154,7 +154,7 @@ pub fn complete(tables: &[String], line: &str, pos: usize) -> (usize, Vec<Pair>)
     if word.is_empty() {
         return (start, Vec::new());
     }
-    let lower = word.chars().any(|c| !c.is_uppercase());
+    let lower = word.chars().all(|c| !c.is_uppercase());
     let upper = word.to_uppercase();
     let mut found: Vec<Pair> = tables
         .iter()
@@ -201,9 +201,7 @@ pub fn interactive(shell: &mut Shell<Stdout, Stderr>) -> Result<(), ReadlineErro
         env!("CARGO_PKG_VERSION"),
     );
     loop {
-        if let (Some(helper), Some(db)) = (editor.helper_mut(), shell.db.as_ref())
-            && !shell.in_transaction()
-        {
+        if let (Some(helper), Some(db)) = (editor.helper_mut(), shell.db.as_ref()) {
             helper.tables = db
                 .catalog()
                 .table_names()
@@ -290,8 +288,8 @@ mod tests {
 
     #[test]
     fn completion_handles_multibyte_text() {
-        let (start, found) = replacements(&["tbl"], "SELECT '↑' FROM tb");
-        assert_eq!(start, "SELECT '↑' FROM ".len());
+        let (start, found) = replacements(&["tbl"], "SELECT 'ə' FROM tb");
+        assert_eq!(start, "SELECT 'ə' FROM ".len());
         assert_eq!(start, 17);
         assert_eq!(found, vec!["tbl".to_string()]);
     }

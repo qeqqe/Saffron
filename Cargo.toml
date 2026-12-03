@@ -15,6 +15,6 @@ default = ["cli"]
 cli = ["dep:rustyline"]
 
 [[bin]]
-name = "impldb"
+name = "saffron"
 path = "src/bin/saffron/main.rs"
 required-features = ["cli"]
