@@ -52,7 +52,7 @@ use crate::{
 pub(super) const READ_ONLY_TXN: u64 = 0;
 pub const MAX_ROW_BYTES: usize = 1024 * 1024;
 const WAL_CHECKPOINT_BYTES: u64 = 64 * 1024 * 1024;
-pub const FORMAT_TAG: &str = "impl-database-engine 4";
+pub const FORMAT_TAG: &str = "saffron 4";
 const DATA_FILES: [&str; 3] = ["data.idx", "data.heap", "data.wal"];
 
 #[derive(Clone)]
